@@ -1,68 +1,45 @@
 
 <!DOCTYPE html>
 <html lang="sv">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Min Webshop</title>
+
+    <title>Min produktbutik</title>
 
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-
-
-    <!-- Sidans header -->
     <header>
-        <h1>Min Webshop</h1>
+        <h1>Våra produkter</h1>
+        <p>Hitta dina favoritprodukter</p>
     </header>
-
-
-
-    <input
-    type="text"
-    id="searchInput"
-    placeholder="Sök efter produkter...">
-
-    <div id="products"></div>
-
-
-    <select id="sortProducts">
-    <option value="">Sortera efter pris</option>
-    <option value="low">Lägsta pris först</option>
-    <option value="high">Högsta pris först</option>
-    </select>
-
-
-
-
 
     <main>
 
-        <!-- Produktsektion -->
-        <section>
-            <h2>Våra produkter</h2>
+        <!-- Sökfält -->
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Sök efter produkter..."
+        >
 
-            <div id="products">
-                <!-- Produkterna kommer att visas här -->
-            </div>
-        </section>
+        <!-- Sortering -->
+        <select id="sortProducts">
+            <option value="">Sortera efter pris</option>
+            <option value="low">Lägsta pris först</option>
+            <option value="high">Högsta pris först</option>
+        </select>
 
-        <!-- Varukorg -->
-        <section>
-            <h2>Min varukorg</h2>
-
-            <div id="cart">
-                <!-- Varukorgens innehåll visas här -->
-            </div>
-        </section>
+        <!-- Här visas produkterna -->
+        <div id="products"></div>
 
     </main>
 
-    
-
-
     <script src="app.js"></script>
+
 </body>
 </html>
