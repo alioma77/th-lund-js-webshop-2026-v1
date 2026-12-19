@@ -1,5 +1,6 @@
 const productsContainer = document.getElementById("products");
 const searchInput = document.getElementById("searchInput");
+const sortSelect = document.getElementById("sortProducts");
 
 let allProducts = [];
 
