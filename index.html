@@ -1,11 +1,57 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="sv">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=, initial-scale=1.0">
-    <title>Document</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Min Webshop</title>
+
+    <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-    hello world
+
+
+
+    <!-- Sidans header -->
+    <header>
+        <h1>Min Webshop</h1>
+    </header>
+
+
+
+    <input
+    type="text"
+    id="searchInput"
+    placeholder="Sök efter produkter...">
+
+    <div id="products"></div>
+
+    <main>
+
+        <!-- Produktsektion -->
+        <section>
+            <h2>Våra produkter</h2>
+
+            <div id="products">
+                <!-- Produkterna kommer att visas här -->
+            </div>
+        </section>
+
+        <!-- Varukorg -->
+        <section>
+            <h2>Min varukorg</h2>
+
+            <div id="cart">
+                <!-- Varukorgens innehåll visas här -->
+            </div>
+        </section>
+
+    </main>
+
+    
+
+
+    <script src="app.js"></script>
 </body>
 </html>
