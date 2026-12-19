@@ -18,6 +18,30 @@ function displayProducts(products) {
     productsContainer.innerHTML = productHTML.join("");
 }
 
+function updateProducts() {
+
+    const searchText = searchInput.value.toLowerCase();
+
+    const filteredProducts = allProducts.filter(product => {
+        return product.title.toLowerCase().includes(searchText);
+    });
+
+    if (sortSelect.value === "low") {
+
+        filteredProducts.sort((a, b) => a.price - b.price);
+
+    } else if (sortSelect.value === "high") {
+
+        filteredProducts.sort((a, b) => b.price - a.price);
+
+    }
+
+    displayProducts(filteredProducts);
+}
+
+
+
+
 async function getProducts() {
     try {
         const response = await fetch("https://dummyjson.com/products");
@@ -37,14 +61,14 @@ async function getProducts() {
     }
 }
 
-searchInput.addEventListener("input", () => {
-    const searchText = searchInput.value.toLowerCase();
 
-    const filteredProducts = allProducts.filter(product => {
-        return product.title.toLowerCase().includes(searchText);
-    });
 
-    displayProducts(filteredProducts);
-});
+searchInput.addEventListener("input", updateProducts);
+
+
+
+sortSelect.addEventListener("change", updateProducts);
+
+
 
 getProducts();
