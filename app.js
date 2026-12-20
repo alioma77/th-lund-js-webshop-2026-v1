@@ -83,3 +83,13 @@ sortSelect.addEventListener("change", updateProducts);
 
 
 getProducts();
+
+
+function addToCart(productId) {
+    const product = allProducts.find(item => item.id === productId);
+
+    if (product) {
+        cart.push(product);
+        displayCart();
+    }
+}
