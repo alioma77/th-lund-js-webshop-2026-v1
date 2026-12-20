@@ -93,3 +93,24 @@ function addToCart(productId) {
         displayCart();
     }
 }
+
+
+
+function displayCart() {
+    const cartHTML = cart.map(product => {
+        return `
+            <div class="cart-item">
+                <h3>${product.title}</h3>
+                <p>${product.price} kr</p>
+            </div>
+        `;
+    });
+
+    cartItems.innerHTML = cartHTML.join("");
+
+    const total = cart.reduce((sum, product) => {
+        return sum + product.price;
+    }, 0);
+
+    cartTotal.textContent = total.toFixed(2);
+}
