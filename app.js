@@ -4,6 +4,13 @@ const sortSelect = document.getElementById("sortProducts");
 
 let allProducts = [];
 
+const cartItems = document.getElementById("cartItems");
+const cartTotal = document.getElementById("cartTotal");
+
+let cart = [];
+
+
+
 function displayProducts(products) {
     const productHTML = products.map(product => {
         return `
@@ -11,6 +18,10 @@ function displayProducts(products) {
                 <img src="${product.thumbnail}" alt="${product.title}">
                 <h3>${product.title}</h3>
                 <p>${product.price} kr</p>
+
+                <button onclick="addToCart(${product.id})">
+                    Lägg i varukorg
+                </button>
             </div>
         `;
     });
