@@ -163,7 +163,25 @@ function saveCart() {
 }
 
 
+// HÄMTA SPARAD VARUKORG
+function loadCart() {
+    const savedCart = localStorage.getItem("cart");
 
+    if (savedCart) {
+        try {
+            const savedProducts = JSON.parse(savedCart);
+
+            if (Array.isArray(savedProducts)) {
+                cart.push(...savedProducts);
+            }
+        } catch (error) {
+            console.log("Kunde inte läsa sparad varukorg:", error);
+            localStorage.removeItem("cart");
+        }
+    }
+
+    displayCart();
+}
 
 
 // LYSSNA PÅ SÖKNING OCH SORTERING
