@@ -84,19 +84,32 @@ getProducts();
 function addToCart(productId) {
     const product = allProducts.find(item => item.id === productId);
 
-    if (product) {
-        cart.push(product);
-        displayCart();
+    const existingProduct = cart.find(item => item.id === productId);
+
+    if (existingProduct) {
+        existingProduct.quantity++;
+    } else {
+        cart.push({
+            ...product,
+            quantity: 1
+        });
     }
-}
+
+    displayCart();
+} 
+
 
 function removeFromCart(productId) {
-    const updatedCart = cart.filter(product => {
-        return product.id !== productId;
-    });
+    const product = cart.find(item => item.id === productId);
 
-    cart.length = 0;
-    cart.push(...updatedCart);
+    if (product.quantity > 1) {
+        product.quantity--;
+    } else {
+        const updatedCart = cart.filter(item => item.id !== productId);
+
+        cart.length = 0;
+        cart.push(...updatedCart);
+    }
 
     displayCart();
 }
@@ -108,7 +121,9 @@ function displayCart() {
         return `
             <div class="cart-item">
                 <h3>${product.title}</h3>
-                <p>${product.price} kr</p>
+                <p>Pris: ${product.price} kr</p>
+                <p>Antal: ${product.quantity}</p>
+                <p>Summa: ${product.price * product.quantity} kr</p>
                 <button onclick="removeFromCart(${product.id})"> Ta bort </button>
             </div>
         `;
@@ -116,9 +131,9 @@ function displayCart() {
 
     cartItems.innerHTML = cartHTML.join("");
 
-    const total = cart.reduce((sum, product) => {
-        return sum + product.price;
-    }, 0);
+   const total = cart.reduce((sum, product) => {
+    return sum + (product.price * product.quantity);
+}, 0);
 
     cartTotal.textContent = total.toFixed(2);
 }
