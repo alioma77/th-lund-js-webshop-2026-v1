@@ -137,3 +137,10 @@ function displayCart() {
 
     cartTotal.textContent = total.toFixed(2);
 }
+
+
+function clearCart() {
+    cart.length = 0;
+
+    displayCart();
+}
