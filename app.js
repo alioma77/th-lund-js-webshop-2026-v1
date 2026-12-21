@@ -1,5 +1,5 @@
-console.log("JavaScript fungerar!");
-// Hämta HTML-element
+
+// HÄMTA HTML-ELEMENT
 const productsContainer = document.getElementById("products");
 const searchInput = document.getElementById("searchInput");
 const sortSelect = document.getElementById("sortProducts");
@@ -9,13 +9,16 @@ const cartTotal = document.getElementById("cartTotal");
 const cartCount = document.getElementById("cartCount");
 const productDetails = document.getElementById("productDetails");
 
-// Arrayer
+// ARRAYER
 let allProducts = [];
 let cart = [];
 
 
 // VISA PRODUKTER
 function displayProducts(products) {
+    console.log("displayProducts körs!");
+    console.log("Antal produkter:", products.length);
+
     productsContainer.innerHTML = products.map(product => `
         <div class="product-card" onclick="showProduct(${product.id})">
             <img src="${product.thumbnail}" alt="${product.title}">
@@ -78,14 +81,14 @@ async function getProducts() {
 
         const data = await response.json();
 
-        console.log("Hämtade produkter:", data.products);
+        console.log("Produkter hämtade:", data.products.length);
 
         allProducts = data.products;
 
         updateProducts();
 
     } catch (error) {
-        console.log("Något gick fel:", error);
+        console.error("API-FEL:", error);
     }
 }
 
@@ -109,6 +112,7 @@ function addToCart(productId) {
 
     saveCart();
     displayCart();
+    openCart();
 }
 
 
@@ -146,12 +150,10 @@ function displayCart() {
 
     cartItems.innerHTML = cartHTML.join("");
 
-    // Räkna totalpris
     const total = cart.reduce((sum, product) => {
         return sum + (product.price * product.quantity);
     }, 0);
 
-    // Räkna totalt antal exemplar
     const totalItems = cart.reduce((sum, product) => {
         return sum + product.quantity;
     }, 0);
@@ -164,7 +166,6 @@ function displayCart() {
 // TÖM VARUKORG
 function clearCart() {
     cart = [];
-
     saveCart();
     displayCart();
 }
@@ -187,7 +188,6 @@ function loadCart() {
             if (Array.isArray(savedProducts)) {
                 cart = savedProducts;
             }
-
         } catch (error) {
             console.log("Kunde inte läsa sparad varukorg:", error);
             localStorage.removeItem("cart");
@@ -201,6 +201,35 @@ function loadCart() {
 // LYSSNA PÅ SÖKNING OCH SORTERING
 searchInput.addEventListener("input", updateProducts);
 sortSelect.addEventListener("change", updateProducts);
+
+
+// ÖPPNA OCH STÄNG VARUKORG
+const openCartButton = document.getElementById("openCart");
+const closeCartButton = document.getElementById("closeCart");
+const cartSidebar = document.getElementById("cart");
+const cartOverlay = document.getElementById("cartOverlay");
+
+function openCart() {
+    cartSidebar.classList.add("open");
+    cartOverlay.classList.add("open");
+}
+
+function closeCart() {
+    cartSidebar.classList.remove("open");
+    cartOverlay.classList.remove("open");
+}
+
+openCartButton.addEventListener("click", openCart);
+closeCartButton.addEventListener("click", closeCart);
+cartOverlay.addEventListener("click", closeCart);
+
+
+// STÄNG VARUKORG MED ESCAPE
+document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape") {
+        closeCart();
+    }
+});
 
 
 // STARTA PROGRAMMET
