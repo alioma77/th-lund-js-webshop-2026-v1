@@ -6,6 +6,7 @@ let allProducts = [];
 
 const cartItems = document.getElementById("cartItems");
 const cartTotal = document.getElementById("cartTotal");
+const cartCount = document.getElementById("cartCount");
 
 let cart = [];
 
@@ -131,11 +132,13 @@ function displayCart() {
 
     cartItems.innerHTML = cartHTML.join("");
 
-   const total = cart.reduce((sum, product) => {
-    return sum + (product.price * product.quantity);
+  const totalItems = cart.reduce((sum, product) => {
+    return sum + product.quantity;
 }, 0);
 
+    cartCount.textContent = totalItems;
     cartTotal.textContent = total.toFixed(2);
+    
 }
 
 
