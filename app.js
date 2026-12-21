@@ -76,11 +76,7 @@ async function getProducts() {
 
 searchInput.addEventListener("input", updateProducts);
 
-
-
 sortSelect.addEventListener("change", updateProducts);
-
-
 
 getProducts();
 
@@ -94,6 +90,17 @@ function addToCart(productId) {
     }
 }
 
+function removeFromCart(productId) {
+    const updatedCart = cart.filter(product => {
+        return product.id !== productId;
+    });
+
+    cart.length = 0;
+    cart.push(...updatedCart);
+
+    displayCart();
+}
+
 
 
 function displayCart() {
@@ -102,6 +109,7 @@ function displayCart() {
             <div class="cart-item">
                 <h3>${product.title}</h3>
                 <p>${product.price} kr</p>
+                <button onclick="removeFromCart(${product.id})"> Ta bort </button>
             </div>
         `;
     });
