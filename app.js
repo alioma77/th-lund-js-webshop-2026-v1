@@ -1,17 +1,19 @@
+
+// Hämta HTML-element
 const productsContainer = document.getElementById("products");
 const searchInput = document.getElementById("searchInput");
 const sortSelect = document.getElementById("sortProducts");
-
-let allProducts = [];
 
 const cartItems = document.getElementById("cartItems");
 const cartTotal = document.getElementById("cartTotal");
 const cartCount = document.getElementById("cartCount");
 
+// Arrayer
+let allProducts = [];
 let cart = [];
 
 
-
+// VISA PRODUKTER
 function displayProducts(products) {
     const productHTML = products.map(product => {
         return `
@@ -30,8 +32,9 @@ function displayProducts(products) {
     productsContainer.innerHTML = productHTML.join("");
 }
 
-function updateProducts() {
 
+// SÖK OCH SORTERA PRODUKTER
+function updateProducts() {
     const searchText = searchInput.value.toLowerCase();
 
     const filteredProducts = allProducts.filter(product => {
@@ -39,21 +42,16 @@ function updateProducts() {
     });
 
     if (sortSelect.value === "low") {
-
         filteredProducts.sort((a, b) => a.price - b.price);
-
     } else if (sortSelect.value === "high") {
-
         filteredProducts.sort((a, b) => b.price - a.price);
-
     }
 
     displayProducts(filteredProducts);
 }
 
 
-
-
+// HÄMTA PRODUKTER FRÅN API
 async function getProducts() {
     try {
         const response = await fetch("https://dummyjson.com/products");
@@ -66,7 +64,7 @@ async function getProducts() {
 
         allProducts = data.products;
 
-        displayProducts(allProducts);
+        updateProducts();
 
     } catch (error) {
         console.log("Något gick fel:", error);
@@ -74,16 +72,11 @@ async function getProducts() {
 }
 
 
-
-searchInput.addEventListener("input", updateProducts);
-
-sortSelect.addEventListener("change", updateProducts);
-
-getProducts();
-
-
+// LÄGG TILL I VARUKORG
 function addToCart(productId) {
     const product = allProducts.find(item => item.id === productId);
+
+    if (!product) return;
 
     const existingProduct = cart.find(item => item.id === productId);
 
@@ -96,12 +89,16 @@ function addToCart(productId) {
         });
     }
 
+    saveCart();
     displayCart();
-} 
+}
 
 
+// TA BORT FRÅN VARUKORG
 function removeFromCart(productId) {
     const product = cart.find(item => item.id === productId);
+
+    if (!product) return;
 
     if (product.quantity > 1) {
         product.quantity--;
@@ -112,11 +109,12 @@ function removeFromCart(productId) {
         cart.push(...updatedCart);
     }
 
+    saveCart();
     displayCart();
 }
 
 
-
+// VISA VARUKORG
 function displayCart() {
     const cartHTML = cart.map(product => {
         return `
@@ -124,26 +122,58 @@ function displayCart() {
                 <h3>${product.title}</h3>
                 <p>Pris: ${product.price} kr</p>
                 <p>Antal: ${product.quantity}</p>
-                <p>Summa: ${product.price * product.quantity} kr</p>
-                <button onclick="removeFromCart(${product.id})"> Ta bort </button>
+                <p>Summa: ${(product.price * product.quantity).toFixed(2)} kr</p>
+
+                <button onclick="removeFromCart(${product.id})">
+                    Ta bort
+                </button>
             </div>
         `;
     });
 
     cartItems.innerHTML = cartHTML.join("");
 
-  const totalItems = cart.reduce((sum, product) => {
-    return sum + product.quantity;
-}, 0);
+    // Räkna totalpris
+    const total = cart.reduce((sum, product) => {
+        return sum + (product.price * product.quantity);
+    }, 0);
+
+    // Räkna totalt antal exemplar
+    const totalItems = cart.reduce((sum, product) => {
+        return sum + product.quantity;
+    }, 0);
 
     cartCount.textContent = totalItems;
     cartTotal.textContent = total.toFixed(2);
-    
 }
 
 
+// TÖM VARUKORG
 function clearCart() {
     cart.length = 0;
 
+    saveCart();
     displayCart();
 }
+
+
+// SPARA VARUKORG
+function saveCart() {
+    localStorage.setItem("cart", JSON.stringify(cart));
+}
+
+
+
+
+
+// LYSSNA PÅ SÖKNING OCH SORTERING
+searchInput.addEventListener("input", updateProducts);
+sortSelect.addEventListener("change", updateProducts);
+
+
+// STARTA PROGRAMMET
+loadCart();
+getProducts();
+
+
+
