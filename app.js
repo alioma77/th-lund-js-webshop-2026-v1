@@ -1,4 +1,4 @@
-
+console.log("JavaScript fungerar!");
 // Hämta HTML-element
 const productsContainer = document.getElementById("products");
 const searchInput = document.getElementById("searchInput");
@@ -7,6 +7,7 @@ const sortSelect = document.getElementById("sortProducts");
 const cartItems = document.getElementById("cartItems");
 const cartTotal = document.getElementById("cartTotal");
 const cartCount = document.getElementById("cartCount");
+const productDetails = document.getElementById("productDetails");
 
 // Arrayer
 let allProducts = [];
@@ -15,27 +16,34 @@ let cart = [];
 
 // VISA PRODUKTER
 function displayProducts(products) {
-    const productHTML = products.map(product => {
-        return `
-           <div class="product-card" onclick="showProduct(${product.id})">
-                <img src="${product.thumbnail}" alt="${product.title}">
-                <h3>${product.title}</h3>
-                <p>${product.price} kr</p>
+    productsContainer.innerHTML = products.map(product => `
+        <div class="product-card" onclick="showProduct(${product.id})">
+            <img src="${product.thumbnail}" alt="${product.title}">
+            <h3>${product.title}</h3>
+            <p>${product.price} kr</p>
 
-                <button onclick="addToCart(${product.id})">
-                    Lägg i varukorg
-                </button>
-            </div>
-        `;
-    });
-
-    productsContainer.innerHTML = productHTML.join("");
+            <button onclick="event.stopPropagation(); addToCart(${product.id})">
+                Lägg i varukorg
+            </button>
+        </div>
+    `).join("");
 }
+
+
+// VISA PRODUKTINFORMATION
 function showProduct(productId) {
     const product = allProducts.find(item => item.id === productId);
 
-    console.log(product);
+    if (!product) return;
+
+    productDetails.innerHTML = `
+        <h2>${product.title}</h2>
+        <img src="${product.thumbnail}" alt="${product.title}">
+        <p>${product.description}</p>
+        <p>Pris: ${product.price} kr</p>
+    `;
 }
+
 
 // SÖK OCH SORTERA PRODUKTER
 function updateProducts() {
@@ -58,13 +66,19 @@ function updateProducts() {
 // HÄMTA PRODUKTER FRÅN API
 async function getProducts() {
     try {
+        console.log("Försöker hämta produkter...");
+
         const response = await fetch("https://dummyjson.com/products");
+
+        console.log("API-status:", response.status);
 
         if (!response.ok) {
             throw new Error("Kunde inte hämta produkterna");
         }
 
         const data = await response.json();
+
+        console.log("Hämtade produkter:", data.products);
 
         allProducts = data.products;
 
@@ -107,10 +121,7 @@ function removeFromCart(productId) {
     if (product.quantity > 1) {
         product.quantity--;
     } else {
-        const updatedCart = cart.filter(item => item.id !== productId);
-
-        cart.length = 0;
-        cart.push(...updatedCart);
+        cart = cart.filter(item => item.id !== productId);
     }
 
     saveCart();
@@ -120,20 +131,18 @@ function removeFromCart(productId) {
 
 // VISA VARUKORG
 function displayCart() {
-    const cartHTML = cart.map(product => {
-        return `
-            <div class="cart-item">
-                <h3>${product.title}</h3>
-                <p>Pris: ${product.price} kr</p>
-                <p>Antal: ${product.quantity}</p>
-                <p>Summa: ${(product.price * product.quantity).toFixed(2)} kr</p>
+    const cartHTML = cart.map(product => `
+        <div class="cart-item">
+            <h3>${product.title}</h3>
+            <p>Pris: ${product.price} kr</p>
+            <p>Antal: ${product.quantity}</p>
+            <p>Summa: ${(product.price * product.quantity).toFixed(2)} kr</p>
 
-                <button onclick="removeFromCart(${product.id})">
-                    Ta bort
-                </button>
-            </div>
-        `;
-    });
+            <button onclick="removeFromCart(${product.id})">
+                Ta bort
+            </button>
+        </div>
+    `);
 
     cartItems.innerHTML = cartHTML.join("");
 
@@ -154,7 +163,7 @@ function displayCart() {
 
 // TÖM VARUKORG
 function clearCart() {
-    cart.length = 0;
+    cart = [];
 
     saveCart();
     displayCart();
@@ -176,8 +185,9 @@ function loadCart() {
             const savedProducts = JSON.parse(savedCart);
 
             if (Array.isArray(savedProducts)) {
-                cart.push(...savedProducts);
+                cart = savedProducts;
             }
+
         } catch (error) {
             console.log("Kunde inte läsa sparad varukorg:", error);
             localStorage.removeItem("cart");
@@ -196,6 +206,3 @@ sortSelect.addEventListener("change", updateProducts);
 // STARTA PROGRAMMET
 loadCart();
 getProducts();
-
-
-
