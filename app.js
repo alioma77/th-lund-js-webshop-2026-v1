@@ -235,3 +235,61 @@ document.addEventListener("keydown", function(event) {
 // STARTA PROGRAMMET
 loadCart();
 getProducts();
+
+
+// KASSASIDA
+const checkout = document.getElementById("checkout");
+const checkoutItems = document.getElementById("checkoutItems");
+const checkoutTotal = document.getElementById("checkoutTotal");
+const shippingCost = document.getElementById("shippingCost");
+const finalTotal = document.getElementById("finalTotal");
+const placeOrderButton = document.getElementById("placeOrder");
+const backToShopButton = document.getElementById("backToShop");
+const checkoutMessage = document.getElementById("checkoutMessage");
+
+function showCheckout() {
+    document.querySelector("main").style.display = "none";
+    checkout.style.display = "block";
+
+    closeCart();
+
+    checkoutItems.innerHTML = cart.map(product => `
+        <div class="checkout-item">
+            <img src="${product.thumbnail}" alt="${product.title}">
+            <div>
+                <h3>${product.title}</h3>
+                <p>${product.quantity} st × ${product.price} kr</p>
+            </div>
+        </div>
+    `).join("");
+
+    const total = cart.reduce((sum, product) => {
+        return sum + product.price * product.quantity;
+    }, 0);
+
+    const shipping = cart.length > 0 ? 49 : 0;
+
+    checkoutTotal.textContent = total.toFixed(2);
+    shippingCost.textContent = shipping.toFixed(2);
+    finalTotal.textContent = (total + shipping).toFixed(2);
+}
+
+backToShopButton.addEventListener("click", () => {
+    checkout.style.display = "none";
+    document.querySelector("main").style.display = "block";
+});
+
+placeOrderButton.addEventListener("click", () => {
+    if (cart.length === 0) {
+        checkoutMessage.textContent = "Din varukorg är tom!";
+        return;
+    }
+
+    checkoutMessage.textContent =
+        "Tack för ditt köp! Detta är en testbeställning.";
+
+    cart = [];
+    saveCart();
+    displayCart();
+    showCheckout();
+});

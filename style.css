@@ -313,3 +313,53 @@ main {
         right: -100%;
     }
 }
+
+/* KASSASIDA */
+.checkout {
+    display: none;
+    max-width: 850px;
+    margin: 40px auto;
+    padding: 25px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+}
+
+.checkout h2 {
+    margin-bottom: 25px;
+}
+
+.checkout-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px 0;
+    border-bottom: 1px solid #ddd;
+}
+
+.checkout-item img {
+    width: 75px;
+    height: 75px;
+    object-fit: contain;
+}
+
+.checkout-summary {
+    margin-top: 25px;
+    padding: 20px;
+    background: #f5f5f5;
+    border-radius: 8px;
+}
+
+.checkout button {
+    margin-top: 15px;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    background: #198754;
+    color: white;
+}
+
+.checkout button:hover {
+    background: #146c43;
+}

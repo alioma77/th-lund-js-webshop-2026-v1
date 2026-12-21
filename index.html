@@ -64,13 +64,34 @@
             <h3>
                 Totalt: <span id="cartTotal">0.00</span> kr
             </h3>
-
+            
+            <button onclick="showCheckout()">Gå till kassan</button>
+            
             <button onclick="clearCart()">
                 Töm varukorgen
             </button>
         </div>
 
     </section>
+
+<!-- KASSASIDA -->
+<section id="checkout" class="checkout">
+    <h2>Kassa</h2>
+
+    <div id="checkoutItems"></div>
+
+    <div class="checkout-summary">
+        <p>Summa: <span id="checkoutTotal">0.00</span> kr</p>
+        <p>Frakt: <span id="shippingCost">49</span> kr</p>
+        <h3>Att betala: <span id="finalTotal">0.00</span> kr</h3>
+    </div>
+
+    <button id="placeOrder">Slutför köp</button>
+    <button id="backToShop">Tillbaka till butiken</button>
+
+    <p id="checkoutMessage"></p>
+</section>
+
 
     <script src="app.js" defer></script>
 
