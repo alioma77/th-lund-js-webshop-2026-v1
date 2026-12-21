@@ -17,7 +17,7 @@ let cart = [];
 function displayProducts(products) {
     const productHTML = products.map(product => {
         return `
-            <div class="product-card">
+           <div class="product-card" onclick="showProduct(${product.id})">
                 <img src="${product.thumbnail}" alt="${product.title}">
                 <h3>${product.title}</h3>
                 <p>${product.price} kr</p>
@@ -31,7 +31,11 @@ function displayProducts(products) {
 
     productsContainer.innerHTML = productHTML.join("");
 }
+function showProduct(productId) {
+    const product = allProducts.find(item => item.id === productId);
 
+    console.log(product);
+}
 
 // SÖK OCH SORTERA PRODUKTER
 function updateProducts() {
