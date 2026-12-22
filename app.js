@@ -8,6 +8,7 @@ const cartItems = document.getElementById("cartItems");
 const cartTotal = document.getElementById("cartTotal");
 const cartCount = document.getElementById("cartCount");
 const productDetails = document.getElementById("productDetails");
+const categoryFilter = document.getElementById("categoryFilter");
 
 // ARRAYER
 let allProducts = [];
@@ -32,6 +33,20 @@ function displayProducts(products) {
     `).join("");
 }
 
+// VISA KATEGORIER I DROPDOWN
+function displayCategories() {
+    const categories = [...new Set(
+        allProducts.map(product => product.category)
+    )].sort();
+
+    categoryFilter.innerHTML = `
+        <option value="">Alla produkter</option>
+        ${categories.map(category => `
+            <option value="${category}">${category}</option>
+        `).join("")}
+    `;
+}
+
 
 // VISA PRODUKTINFORMATION
 function showProduct(productId) {
@@ -48,12 +63,23 @@ function showProduct(productId) {
 }
 
 
-// SÖK OCH SORTERA PRODUKTER
+
+// SÖK, FILTRERA OCH SORTERA PRODUKTER
 function updateProducts() {
     const searchText = searchInput.value.toLowerCase();
+    const selectedCategory = categoryFilter.value;
 
-    const filteredProducts = allProducts.filter(product => {
-        return product.title.toLowerCase().includes(searchText);
+    let filteredProducts = allProducts.filter(product => {
+
+        const matchesSearch = product.title
+            .toLowerCase()
+            .includes(searchText);
+
+        const matchesCategory =
+            selectedCategory === "" ||
+            product.category === selectedCategory;
+
+        return matchesSearch && matchesCategory;
     });
 
     if (sortSelect.value === "low") {
@@ -64,6 +90,7 @@ function updateProducts() {
 
     displayProducts(filteredProducts);
 }
+
 
 
 // HÄMTA PRODUKTER FRÅN API
@@ -83,9 +110,10 @@ async function getProducts() {
 
         console.log("Produkter hämtade:", data.products.length);
 
-        allProducts = data.products;
+       allProducts = data.products;
 
-        updateProducts();
+    displayCategories();
+    updateProducts();
 
     } catch (error) {
         console.error("API-FEL:", error);
@@ -201,6 +229,7 @@ function loadCart() {
 // LYSSNA PÅ SÖKNING OCH SORTERING
 searchInput.addEventListener("input", updateProducts);
 sortSelect.addEventListener("change", updateProducts);
+categoryFilter.addEventListener("change", updateProducts);
 
 
 // ÖPPNA OCH STÄNG VARUKORG
