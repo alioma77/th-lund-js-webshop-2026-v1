@@ -37,17 +37,19 @@
 
        
     <!-- Sortering -->
-        <select id="sortProducts">
-            <option value="">Sortera efter pris</option>
-            <option value="low">Lägsta pris först</option>
-            <option value="high">Högsta pris först</option>
-        </select>
+    <select id="sortProducts">
+    <option value="">Sortera produkter</option>
+    <option value="low">Lägsta pris först</option>
+    <option value="high">Högsta pris först</option>
+    <option value="title-asc">Namn A–Ö</option>
+    <option value="title-desc">Namn Ö–A</option>
+    </select>
+        
+    <!-- Produkter -->
+    <div id="products"></div>
 
-        <!-- Produkter -->
-        <div id="products"></div>
-
-        <!-- Produktinformation -->
-        <div id="productDetails"></div>
+    <!-- Produktinformation -->
+    <div id="productDetails"></div>
 
     </main>
 
@@ -69,6 +71,7 @@
             <h3>
                 Totalt: <span id="cartTotal">0.00</span> kr
             </h3>
+            <button id="orderButton">Beställ</button>
             
             <button onclick="showCheckout()">Gå till kassan</button>
             

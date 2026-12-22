@@ -9,6 +9,7 @@ const cartTotal = document.getElementById("cartTotal");
 const cartCount = document.getElementById("cartCount");
 const productDetails = document.getElementById("productDetails");
 const categoryFilter = document.getElementById("categoryFilter");
+const orderButton = document.getElementById("orderButton");
 
 // ARRAYER
 let allProducts = [];
@@ -70,10 +71,7 @@ function updateProducts() {
     const selectedCategory = categoryFilter.value;
 
     let filteredProducts = allProducts.filter(product => {
-
-        const matchesSearch = product.title
-            .toLowerCase()
-            .includes(searchText);
+        const matchesSearch = product.title.toLowerCase().includes(searchText);
 
         const matchesCategory =
             selectedCategory === "" ||
@@ -86,11 +84,18 @@ function updateProducts() {
         filteredProducts.sort((a, b) => a.price - b.price);
     } else if (sortSelect.value === "high") {
         filteredProducts.sort((a, b) => b.price - a.price);
+    } else if (sortSelect.value === "title-asc") {
+        filteredProducts.sort((a, b) =>
+            a.title.localeCompare(b.title, "sv")
+        );
+    } else if (sortSelect.value === "title-desc") {
+        filteredProducts.sort((a, b) =>
+            b.title.localeCompare(a.title, "sv")
+        );
     }
 
     displayProducts(filteredProducts);
 }
-
 
 
 // HÄMTA PRODUKTER FRÅN API
@@ -197,7 +202,18 @@ function clearCart() {
     saveCart();
     displayCart();
 }
+// GENOMFÖR BESTÄLLNING
+function placeOrder() {
+    if (cart.length === 0) {
+        alert("Din varukorg är tom!");
+        return;
+    }
 
+    alert("Tack för din beställning! Ditt köp är slutfört.");
+
+    clearCart();
+    closeCart();
+}
 
 // SPARA VARUKORG
 function saveCart() {
@@ -230,6 +246,8 @@ function loadCart() {
 searchInput.addEventListener("input", updateProducts);
 sortSelect.addEventListener("change", updateProducts);
 categoryFilter.addEventListener("change", updateProducts);
+orderButton.addEventListener("click", placeOrder);
+
 
 
 // ÖPPNA OCH STÄNG VARUKORG
