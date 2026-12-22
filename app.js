@@ -100,7 +100,9 @@ function updateProducts() {
 
 // HÄMTA PRODUKTER FRÅN API
 async function getProducts() {
-    try {
+    const errorMessage = document.getElementById("errorMessage");
+     try {
+        errorMessage.textContent = "";
         console.log("Försöker hämta produkter...");
 
         const response = await fetch("https://dummyjson.com/products");
@@ -115,16 +117,18 @@ async function getProducts() {
 
         console.log("Produkter hämtade:", data.products.length);
 
-       allProducts = data.products;
+        allProducts = data.products;
 
-    displayCategories();
-    updateProducts();
+        displayCategories();
+        updateProducts();
 
     } catch (error) {
         console.error("API-FEL:", error);
+
+        errorMessage.textContent =
+            "Det gick inte att hämta produkterna. Försök igen senare.";
     }
 }
-
 
 // LÄGG TILL I VARUKORG
 function addToCart(productId) {
