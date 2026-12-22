@@ -175,6 +175,7 @@ function displayCart() {
     const cartHTML = cart.map(product => `
         <div class="cart-item">
             <h3>${product.title}</h3>
+            <p>Kategori: ${product.category}</p>
             <p>Pris: ${product.price} kr</p>
             <p>Antal: ${product.quantity}</p>
             <p>Summa: ${(product.price * product.quantity).toFixed(2)} kr</p>
