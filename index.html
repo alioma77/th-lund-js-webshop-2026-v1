@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="sv">
 
@@ -13,6 +14,7 @@
 
 <body>
 
+    <!-- HEADER -->
     <header>
         <h1>Våra produkter</h1>
         <p>Hitta dina favoritprodukter</p>
@@ -22,6 +24,8 @@
         </button>
     </header>
 
+
+    <!-- PRODUKTBUTIK -->
     <main>
 
         <!-- Sökfält -->
@@ -31,33 +35,37 @@
             placeholder="Sök efter produkter..."
         >
 
-    <select id="categoryFilter">
-    <option value="">Alla produkter</option>
-    </select>
+        <!-- Kategorier -->
+        <select id="categoryFilter">
+            <option value="">Alla produkter</option>
+        </select>
 
-       
-    <!-- Sortering -->
-    <select id="sortProducts">
-    <option value="">Sortera produkter</option>
-    <option value="low">Lägsta pris först</option>
-    <option value="high">Högsta pris först</option>
-    <option value="title-asc">Namn A–Ö</option>
-    <option value="title-desc">Namn Ö–A</option>
-    </select>
-        
-    <!-- Produkter -->
-    <p id="errorMessage"></p>
-    <div id="products"></div>
+        <!-- Sortering -->
+        <select id="sortProducts">
+            <option value="">Sortera produkter</option>
+            <option value="low">Lägsta pris först</option>
+            <option value="high">Högsta pris först</option>
+            <option value="title-asc">Namn A–Ö</option>
+            <option value="title-desc">Namn Ö–A</option>
+        </select>
 
-    <!-- Produktinformation -->
-    <div id="productDetails"></div>
+        <!-- Felmeddelande -->
+        <p id="errorMessage"></p>
+
+        <!-- Produkter -->
+        <div id="products"></div>
+
+        <!-- Produktinformation -->
+        <div id="productDetails"></div>
 
     </main>
 
-    <!-- Varukorgens bakgrund -->
+
+    <!-- VARUKORGENS BAKGRUND -->
     <div id="cartOverlay"></div>
 
-    <!-- Utfällbar varukorg -->
+
+    <!-- VARUKORG -->
     <section id="cart" class="cart-sidebar">
 
         <div class="cart-header">
@@ -69,40 +77,67 @@
         <div id="cartItems"></div>
 
         <div class="cart-footer">
+
             <h3>
-                Totalt: <span id="cartTotal">0.00</span> kr
+                Totalt:
+                <span id="cartTotal">0.00</span> kr
             </h3>
-            <button id="orderButton">Beställ</button>
-            
-            <button onclick="showCheckout()">Gå till kassan</button>
-            
+
+            <button id="orderButton">
+                Gå till kassan
+            </button>
+
             <button onclick="clearCart()">
                 Töm varukorgen
             </button>
+
         </div>
 
     </section>
 
-<!-- KASSASIDA -->
-<section id="checkout" class="checkout">
-    <h2>Kassa</h2>
 
-    <div id="checkoutItems"></div>
+    <!-- KASSASIDA -->
+    <section id="checkout" class="checkout">
 
-    <div class="checkout-summary">
-        <p>Summa: <span id="checkoutTotal">0.00</span> kr</p>
-        <p>Frakt: <span id="shippingCost">49</span> kr</p>
-        <h3>Att betala: <span id="finalTotal">0.00</span> kr</h3>
-    </div>
+        <h2>Kassa</h2>
 
-    <button id="placeOrder">Slutför köp</button>
-    <button id="backToShop">Tillbaka till butiken</button>
+        <div id="checkoutItems"></div>
 
-    <p id="checkoutMessage"></p>
-</section>
+        <div class="checkout-summary">
+
+            <p>
+                Summa:
+                <span id="checkoutTotal">0.00</span> kr
+            </p>
+
+            <p>
+                Frakt:
+                <span id="shippingCost">49</span> kr
+            </p>
+
+            <h3>
+                Att betala:
+                <span id="finalTotal">0.00</span> kr
+            </h3>
+
+        </div>
+
+        <button id="placeOrder">
+            Slutför köp
+        </button>
+
+        <button id="backToShop">
+            Tillbaka till butiken
+        </button>
+
+        <p id="checkoutMessage"></p>
+
+    </section>
 
 
+    <!-- JAVASCRIPT -->
     <script src="app.js" defer></script>
 
 </body>
 </html>
+

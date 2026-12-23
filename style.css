@@ -1,5 +1,8 @@
 
-/* GRUNDINSTÄLLNINGAR */
+/* ==========================================
+   1. GRUNDINSTÄLLNINGAR
+========================================== */
+
 * {
     margin: 0;
     padding: 0;
@@ -13,7 +16,10 @@ body {
 }
 
 
-/* HEADER */
+/* ==========================================
+   2. HEADER
+========================================== */
+
 header {
     background-color: #222;
     color: white;
@@ -35,7 +41,11 @@ header p {
     color: #ddd;
 }
 
-/* VARUKORGSKNAPP */
+
+/* ==========================================
+   3. VARUKORGSKNAPP
+========================================== */
+
 #openCart {
     padding: 12px 20px;
     background-color: #16834a;
@@ -52,7 +62,10 @@ header p {
 }
 
 
-/* MAIN */
+/* ==========================================
+   4. MAIN
+========================================== */
+
 main {
     padding: 35px;
     max-width: 1400px;
@@ -60,9 +73,13 @@ main {
 }
 
 
-/* SÖK OCH SORTERING */
+/* ==========================================
+   5. SÖK, KATEGORIER OCH SORTERING
+========================================== */
+
 #searchInput,
-#sortProducts {
+#sortProducts,
+#categoryFilter {
     padding: 13px;
     margin-right: 10px;
     margin-bottom: 30px;
@@ -72,13 +89,22 @@ main {
     background: white;
 }
 
+#sortProducts,
+#categoryFilter {
+    cursor: pointer;
+   
+}
+
 #searchInput {
     width: 280px;
     max-width: 100%;
 }
 
 
-/* PRODUKTER */
+/* ==========================================
+   6. PRODUKTER
+========================================== */
+
 #products {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
@@ -134,9 +160,16 @@ main {
 }
 
 
-/* PRODUKTINFORMATION */
+/* ==========================================
+   7. PRODUKTINFORMATION
+========================================== */
+
 #productDetails {
     margin-top: 30px;
+    padding: 25px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
 }
 
 #productDetails img {
@@ -146,7 +179,10 @@ main {
 }
 
 
-/* VARUKORGENS BAKGRUND */
+/* ==========================================
+   8. VARUKORGENS BAKGRUND
+========================================== */
+
 #cartOverlay {
     position: fixed;
     inset: 0;
@@ -163,7 +199,10 @@ main {
 }
 
 
-/* UTFÄLLBAR VARUKORG */
+/* ==========================================
+   9. UTFÄLLBAR VARUKORG
+========================================== */
+
 .cart-sidebar {
     position: fixed;
     top: 0;
@@ -186,7 +225,10 @@ main {
 }
 
 
-/* VARUKORG HEADER */
+/* ==========================================
+   10. VARUKORG HEADER
+========================================== */
+
 .cart-header {
     display: flex;
     justify-content: space-between;
@@ -207,7 +249,10 @@ main {
 }
 
 
-/* VARUKORGSPRODUKTER */
+/* ==========================================
+   11. VARUKORGSPRODUKTER
+========================================== */
+
 #cartItems {
     flex: 1;
     overflow-y: auto;
@@ -239,8 +284,15 @@ main {
     cursor: pointer;
 }
 
+.cart-item button:hover {
+    background: #c0392b;
+}
 
-/* VARUKORG TOTAL */
+
+/* ==========================================
+   12. VARUKORG TOTAL
+========================================== */
+
 .cart-footer {
     border-top: 1px solid #ddd;
     padding-top: 20px;
@@ -252,12 +304,14 @@ main {
 
 .cart-footer button {
     width: 100%;
+    margin-top: 10px;
     padding: 13px;
     background: #222;
     color: white;
     border: none;
     border-radius: 7px;
     cursor: pointer;
+    transition: 0.3s;
 }
 
 .cart-footer button:hover {
@@ -265,7 +319,88 @@ main {
 }
 
 
-/* MOBILANPASSNING */
+/* ==========================================
+   13. KASSASIDA
+========================================== */
+
+.checkout {
+    display: none;
+    max-width: 850px;
+    margin: 40px auto;
+    padding: 25px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+}
+
+.checkout h2 {
+    margin-bottom: 25px;
+}
+
+
+/* ==========================================
+   14. PRODUKTER I KASSAN
+========================================== */
+
+.checkout-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px 0;
+    border-bottom: 1px solid #ddd;
+}
+
+.checkout-item img {
+    width: 75px;
+    height: 75px;
+    object-fit: contain;
+}
+
+
+/* ==========================================
+   15. KASSANS TOTALSUMMA
+========================================== */
+
+.checkout-summary {
+    margin-top: 25px;
+    padding: 20px;
+    background: #f5f5f5;
+    border-radius: 8px;
+}
+
+.checkout-summary p {
+    margin-bottom: 10px;
+}
+
+.checkout-summary h3 {
+    margin-top: 15px;
+}
+
+
+/* ==========================================
+   16. KNAPPAR I KASSAN
+========================================== */
+
+.checkout button {
+    margin-top: 15px;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    background: #198754;
+    color: white;
+    transition: 0.3s;
+}
+
+.checkout button:hover {
+    background: #146c43;
+}
+
+
+/* ==========================================
+   17. MOBILANPASSNING
+========================================== */
+
 @media (max-width: 600px) {
 
     header {
@@ -284,7 +419,8 @@ main {
     }
 
     #searchInput,
-    #sortProducts {
+    #sortProducts,
+    #categoryFilter {
         width: 100%;
         margin-right: 0;
     }
@@ -312,54 +448,16 @@ main {
         max-width: 100%;
         right: -100%;
     }
+
+    .checkout {
+        margin: 20px 12px;
+        padding: 18px;
+    }
+
+    .checkout-item img {
+        width: 60px;
+        height: 60px;
+    }
 }
 
-/* KASSASIDA */
-.checkout {
-    display: none;
-    max-width: 850px;
-    margin: 40px auto;
-    padding: 25px;
-    background: white;
-    border-radius: 12px;
-    box-shadow: 0 2px 12px rgba(0,0,0,0.1);
-}
 
-.checkout h2 {
-    margin-bottom: 25px;
-}
-
-.checkout-item {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-    padding: 15px 0;
-    border-bottom: 1px solid #ddd;
-}
-
-.checkout-item img {
-    width: 75px;
-    height: 75px;
-    object-fit: contain;
-}
-
-.checkout-summary {
-    margin-top: 25px;
-    padding: 20px;
-    background: #f5f5f5;
-    border-radius: 8px;
-}
-
-.checkout button {
-    margin-top: 15px;
-    padding: 12px 20px;
-    border: none;
-    border-radius: 6px;
-    cursor: pointer;
-    background: #198754;
-    color: white;
-}
-
-.checkout button:hover {
-    background: #146c43;
-}
